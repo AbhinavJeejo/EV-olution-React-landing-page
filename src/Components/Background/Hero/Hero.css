@@ -1,0 +1,132 @@
+.hero {
+  min-height: calc(100vh - 120px);
+  padding: 0 clamp(18px, 8vw, 160px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  animation: fadeUp 1s ease forwards;
+}
+
+.hero-text {
+  color: #fff;
+  font-weight: 500;
+}
+
+.hero-text p {
+  font-size: clamp(32px, 8vw, 110px);
+  line-height: 1.1;
+  animation: textReveal 1s ease forwards;
+}
+
+.hero-text p:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.hero-explore {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 4vw, 50px);
+  width: fit-content;
+  margin-top: clamp(24px, 6vw, 70px);
+  padding: 8px 12px 8px 24px;
+  border-radius: 60px;
+  background-color: white;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-explore:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.hero-explore img {
+  transition: transform 0.3s ease;
+}
+
+.hero-explore:hover img {
+  transform: translateX(6px);
+}
+
+.hero-dot-play {
+  margin-top: clamp(40px, 10vw, 120px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  animation: fadeUp 1s ease forwards;
+  animation-delay: 0.4s;
+}
+
+.hero-dots {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 4vw, 23px);
+  list-style: none;
+}
+
+.hero-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.hero-dot:hover {
+  transform: scale(1.4);
+}
+
+.hero-dot.orange {
+  background: orangered;
+}
+
+.hero-play {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 4vw, 30px);
+}
+
+.hero-play img {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.hero-play img:hover {
+  transform: scale(1.15);
+}
+
+.hero-play p {
+  color: #fff;
+  font-size: clamp(14px, 3vw, 19px);
+}
+
+@media (max-width: 768px) {
+  .hero-dot-play {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes textReveal {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
